@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Password Vault</title>
+    <!-- We'll use Tailwind CSS for simple styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div class="container mx-auto max-w-xl mt-10 p-8 bg-white rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            Simple Password Vault
+        </h1>
+
+        <!-- Message Box -->
+        <div id="message-box" class="hidden p-4 mb-4 rounded-md"></div>
+
+        <!-- Tabs -->
+        <div class="border-b border-gray-200">
+            <nav class="flex -mb-px">
+                <button id="tab-register" class="w-1/2 py-4 px-1 text-center font-medium text-indigo-600 border-b-2 border-indigo-500">
+                    Register
+                </button>
+                <button id="tab-vault" class="w-1/2 py-4 px-1 text-center font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-700 hover:border-gray-300">
+                    My Vault
+                </button>
+            </nav>
+        </div>
+
+        <!-- === Register View === -->
+        <div id="register-view" class="py-6">
+            <h2 class="text-2xl font-semibold mb-4">Register New Account</h2>
+            <form id="register-form" class="space-y-4">
+                <div>
+                    <label for="reg-username" class="block text-sm font-medium text-gray-700">Email (as Username)</label>
+                    <input type="email" id="reg-username" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="reg-password" class="block text-sm font-medium text-gray-700">Master Password</label>
+                    <input type="password" id="reg-password" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Register
+                </button>
+            </form>
+        </div>
+
+        <!-- === Vault View === -->
+        <div id="vault-view" class="hidden py-6">
+            
+            <!-- Add Password Form -->
+            <div class="mb-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                <h2 class="text-2xl font-semibold mb-4">Add New Password</h2>
+                <form id="add-password-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="add-username" class="block text-sm font-medium text-gray-700">Your Email (Auth)</label>
+                            <input type="email" id="add-username" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="add-master-pass" class="block text-sm font-medium text-gray-700">Your Master Password (Auth)</label>
+                            <input type="password" id="add-master-pass" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="add-service" class="block text-sm font-medium text-gray-700">Service (e.g., Google)</label>
+                            <input type="text" id="add-service" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                         <div>
+                            <label for="add-service-user" class="block text-sm font-medium text-gray-700">Service Username</label>
+                            <input type="text" id="add-service-user" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="add-password-to-save" class="block text-sm font-medium text-gray-700">Password to Save</label>
+                        <input type="text" id="add-password-to-save" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Save to Vault
+                    </button>
+                </form>
+            </div>
+
+            <!-- Get Passwords Form -->
+            <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                <h2 class="text-2xl font-semibold mb-4">View Your Passwords</h2>
+                <form id="get-passwords-form" class="space-y-4">
+                    <div>
+                        <label for="get-username" class="block text-sm font-medium text-gray-700">Your Email (Auth)</label>
+                        <input type="email" id="get-username" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="get-master-pass" class="block text-sm font-medium text-gray-700">Your Master Password (Auth)</label>
+                        <input type="password" id="get-master-pass" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Show My Passwords
+                    </button>
+                </form>
+
+                <!-- Password List Area -->
+                <div id="password-list" class="mt-6 space-y-3">
+                    <!-- Passwords will be injected here by JavaScript -->
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Get all the elements
+            const tabRegister = document.getElementById('tab-register');
+            const tabVault = document.getElementById('tab-vault');
+            const viewRegister = document.getElementById('register-view');
+            const viewVault = document.getElementById('vault-view');
+
+            const formRegister = document.getElementById('register-form');
+            const formAddPassword = document.getElementById('add-password-form');
+            const formGetPasswords = document.getElementById('get-passwords-form');
+            
+            const passwordList = document.getElementById('password-list');
+            const messageBox = document.getElementById('message-box');
+
+            // --- Tab Switching ---
+            function showRegisterView() {
+                viewRegister.classList.remove('hidden');
+                viewVault.classList.add('hidden');
+                tabRegister.classList.add('text-indigo-600', 'border-indigo-500');
+                tabRegister.classList.remove('text-gray-500', 'border-transparent', 'hover:text-gray-700', 'hover:border-gray-300');
+                tabVault.classList.add('text-gray-500', 'border-transparent', 'hover:text-gray-700', 'hover:border-gray-300');
+                tabVault.classList.remove('text-indigo-600', 'border-indigo-500');
+            }
+
+            function showVaultView() {
+                viewRegister.classList.add('hidden');
+                viewVault.classList.remove('hidden');
+                tabVault.classList.add('text-indigo-600', 'border-indigo-500');
+                tabVault.classList.remove('text-gray-500', 'border-transparent', 'hover:text-gray-700', 'hover:border-gray-300');
+                tabRegister.classList.add('text-gray-500', 'border-transparent', 'hover:text-gray-700', 'hover:border-gray-300');
+                tabRegister.classList.remove('text-indigo-600', 'border-indigo-500');
+            }
+
+            tabRegister.addEventListener('click', showRegisterView);
+            tabVault.addEventListener('click', showVaultView);
+
+            // --- Message Helper ---
+            function showMessage(message, isError = false) {
+                messageBox.textContent = message;
+                messageBox.classList.remove('hidden');
+                if (isError) {
+                    messageBox.classList.remove('bg-green-100', 'text-green-800');
+                    messageBox.classList.add('bg-red-100', 'text-red-800');
+                } else {
+                    messageBox.classList.remove('bg-red-100', 'text-red-800');
+                    messageBox.classList.add('bg-green-100', 'text-green-800');
+                }
+            }
+
+            // --- API Call Helper ---
+            async function handleApiError(response) {
+                const data = await response.json();
+                const errorMsg = data.detail || 'An unknown error occurred.';
+                showMessage(errorMsg, true);
+            }
+
+            // --- Form Handlers ---
+            
+            // 1. Register Form
+            formRegister.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                showMessage('Registering...', false);
+
+                const username = document.getElementById('reg-username').value;
+                const master_password = document.getElementById('reg-password').value;
+
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, master_password })
+                });
+
+                if (response.ok) {
+                    showMessage('Registration successful! You can now go to the "My Vault" tab.', false);
+                    formRegister.reset();
+                } else {
+                    await handleApiError(response);
+                }
+            });
+
+            // 2. Add Password Form
+            formAddPassword.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                showMessage('Saving...', false);
+
+                const username = document.getElementById('add-username').value;
+                const master_password = document.getElementById('add-master-pass').value;
+                const service = document.getElementById('add-service').value;
+                const service_username = document.getElementById('add-service-user').value;
+                const password_to_save = document.getElementById('add-password-to-save').value;
+
+                const response = await fetch('/add-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username,
+                        master_password,
+                        service,
+                        service_username,
+                        password_to_save
+                    })
+                });
+
+                if (response.ok) {
+                    showMessage('Password saved successfully!', false);
+                    // Clear the service-specific fields, but keep auth fields
+                    document.getElementById('add-service').value = '';
+                    document.getElementById('add-service-user').value = '';
+                    document.getElementById('add-password-to-save').value = '';
+                } else {
+                    await handleApiError(response);
+                }
+            });
+
+            // 3. Get Passwords Form
+            formGetPasswords.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                showMessage('Fetching passwords...', false);
+                passwordList.innerHTML = ''; // Clear old list
+
+                const username = document.getElementById('get-username').value;
+                const master_password = document.getElementById('get-master-pass').value;
+
+                const response = await fetch('/get-passwords', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, master_password })
+                });
+
+                if (response.ok) {
+                    const passwords = await response.json();
+                    if (passwords.length === 0) {
+                        showMessage('No passwords found for this account.', false);
+                        return;
+                    }
+
+                    showMessage(`Found ${passwords.length} password(s).`, false);
+
+                    passwords.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'p-4 bg-white border border-gray-200 rounded-md shadow-sm';
+                        div.innerHTML = `
+                            <h3 class="text-lg font-semibold text-indigo-600">${item.service}</h3>
+                            <p class="text-sm text-gray-700"><strong>Username:</strong> ${item.service_username}</p>
+                            <p class="text-sm text-gray-700 break-all"><strong>Password:</strong> ${item.decrypted_password}</p>
+                        `;
+                        passwordList.appendChild(div);
+                    });
+
+                } else {
+                    await handleApiError(response);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

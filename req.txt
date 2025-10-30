@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pymongo
+bcrypt
+python-dotenv
+cryptography
+email-validator
+pydantic>=2.0
+python-jose[cryptography]
